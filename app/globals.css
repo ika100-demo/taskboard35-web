@@ -15,6 +15,8 @@
   --brand-2: #7c3aed;
   --accent: #0891b2;
   --ok: #15803d;
+  --danger: #b91c1c;
+  --field-border: #6b7194;
   --ring: color-mix(in srgb, var(--brand) 55%, transparent);
   --shadow: 0 1px 2px rgb(15 18 34 / 6%), 0 10px 30px rgb(15 18 34 / 8%);
 
@@ -48,6 +50,8 @@
     --brand-2: #a78bfa;
     --accent: #22d3ee;
     --ok: #4ade80;
+    --danger: #f87171;
+    --field-border: #8a90b4;
     --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 14px 36px rgb(0 0 0 / 45%);
   }
 }
@@ -416,6 +420,108 @@ code {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* ---------- task board ---------- */
+
+form {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 32rem;
+}
+
+form > div {
+  display: grid;
+  gap: var(--s-2);
+}
+
+label {
+  font-weight: 600;
+}
+
+input[type="text"] {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+input[aria-invalid="true"] {
+  border-width: 3px;
+  border-color: var(--danger);
+}
+
+#due_date-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#title-error,
+#due_date-error,
+#form-message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+#title-error svg,
+#due_date-error svg,
+#form-message svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+#form-status {
+  margin-top: var(--s-3);
+  min-height: 1.6em;
+  color: var(--muted);
+}
+
+[aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.section ol {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section ol > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.section ol > li strong {
+  color: var(--text);
+}
+
+.section .state {
+  padding-block: var(--s-8);
+  color: var(--muted);
+}
+
+.section .state[role="alert"] {
+  color: var(--danger);
+  font-weight: 600;
 }
 
 /* ---------- footer ---------- */
