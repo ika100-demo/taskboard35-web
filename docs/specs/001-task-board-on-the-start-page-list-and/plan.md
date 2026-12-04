@@ -10,12 +10,14 @@ tasks:
     covers: [AC-001.4]
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Server-side Task API client (list, create, timeout, mapping)
     files: [lib/tasks/client.ts, docs/env-vars.md]
     covers: [AC-001.1, AC-001.2, AC-001.5, AC-001.6, AC-001.7]
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t3
     title: Create-task Server Action, TaskBoard and TaskList, contract adapter
     files: [lib/tasks/form-state.ts, app/actions.ts, app/_components/task-board.tsx, app/_components/task-list.tsx, app/_components/icons.tsx, tests/contract/adapter.ts]
