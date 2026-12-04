@@ -1,7 +1,7 @@
 ---
 spec_id: 001-task-board-on-the-start-page-list-and
 title: Task board on the start page (list and create form)
-status: building
+status: done
 priority: P1
 shape: web-nextjs
 parent: ika100-demo/taskboard35-gitops:001-persistent-tasks-in-postgres-viewed-and
@@ -186,3 +186,4 @@ the page can show its error message when the API is down.
 - 2026-12-04 created from the system plan, with its criteria (spec 147)
 - 2026-12-04 approved
 - 2026-12-04 building
+- 2026-12-04 done
